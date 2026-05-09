@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    min-height: max(884px, 100dvh);
+    background-color: theme('colors.background');
+    color: theme('colors.on-background');
+    @apply font-body-md overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .glass-card:hover {
+    border-color: rgba(203, 190, 255, 0.4);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
+  .glowing-btn {
+    background: linear-gradient(135deg, #cbbeff 0%, #4cd7f6 100%);
+    box-shadow: 0 0 20px rgba(203, 190, 255, 0.3);
+    transition: all 0.3s ease;
+  }
+  .glowing-btn:hover:not(:disabled) {
+    box-shadow: 0 0 30px rgba(203, 190, 255, 0.6);
+    transform: translateY(-1px);
+  }
+  .glowing-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #484550;
+    box-shadow: none;
+    color: #938f9c;
+  }
+  .blob {
+    filter: blur(120px);
+    opacity: 0.4;
+    position: fixed;
+    z-index: -1;
+  }
+}
